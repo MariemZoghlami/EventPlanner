@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Event Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="panel">
+
+    <h1>Event Planner</h1>
+<p><a href="{{ url_for('recent_view') }}">View Last 10 Events</a></p>
+
+
+
+    <!-- ADD EVENT FORM -->
+    <form action="/add_event" method="POST" class="add-form">
+      <h2>Event Title</h2>
+      <input type="text" name="title" placeholder="Enter a title" required class="title-input">
+
+      <h2>Date and Time</h2>
+      <input type="datetime-local" name="datetime" required class="dt-input">
+
+      <h2>Location</h2>
+      <input type="text" name="location" placeholder="Enter a location" required class="location-input">
+
+      <button type="submit" class="primary">Add</button>
+    </form>
+
+    <!-- UPCOMING EVENTS -->
+    <div class="upc">
+      {% if planner %}
+        {% for event in planner %}
+          <div class="event-card">
+            <div class="event-main">
+              <div class="event-title">{{ event.title }}</div>
+              <div class="event-meta">{{ event.datetime }} — {{ event.location }}</div>
+              {% if event.description %}
+                <div class="event-desc"><strong>Description:</strong> {{ event.description }}</div>
+              {% endif %}
+            </div>
+
+            <div class="event-actions">
+              <!-- Open modal -->
+              <button class="add-description" type="button" onclick="openModal('{{ event.id }}')">
+                {% if event.description %}Edit Description{% else %}Add Description{% endif %}
+              </button>
+
+              <!-- Delete event -->
+              <form action="{{ url_for('delete_event', event_id=event.id) }}" method="POST" style="display:inline;">
+                <button class="delete-event" type="submit" onclick="return confirm('Delete this event?')">Delete Event</button>
+              </form>
+            </div>
+
+            <!-- MODAL -->
+            <div id="modal-{{ event.id }}" class="modal">
+              <div class="modal-content">
+                <button type="button" class="modal-close" onclick="closeModal('{{ event.id }}')">&times;</button>
+                <h3>{{ event.title }}</h3>
+                <form action="{{ url_for('update_description', event_id=event.id) }}" method="POST">
+                  <textarea name="description" rows="6" placeholder="Write a description...">{{ event.description }}</textarea>
+                  <div class="modal-actions">
+                    <button type="submit" class="primary">Save</button>
+                    <button type="button" onclick="closeModal('{{ event.id }}')">Close</button>
+                  </div>
+                </form>
+                <form action="{{ url_for('delete_description', event_id=event.id) }}" method="POST" style="margin-top:8px;">
+                  <button type="submit" onclick="return confirm('Delete the description?')">Delete Description</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+      {% endif %}
+    </div>
+
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById('modal-' + id).style.display = 'block';
+    }
+    function closeModal(id) {
+      document.getElementById('modal-' + id).style.display = 'none';
+    }
+    window.addEventListener('click', function(e) {
+      if (e.target.classList.contains('modal')) {
+        e.target.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

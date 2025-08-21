@@ -1,0 +1,308 @@
+:root {
+  --bg: #e0e7ff;       /* Background of the whole page */
+  --panel-bg: #ffffff; /* Background of the panel */
+  --accent: #2b8cff;
+  --muted: #666;
+}
+
+body {
+  margin: 0;
+  background: url('/static/8.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.panel {
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+  width: 500px;
+  text-align: center;
+  background: url('/static/y.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.upc {
+  background: url('/static/y.jpg') no-repeat center center;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+.add-form {
+  margin-bottom: 20px;
+}
+
+.add-form input,
+.add-form button,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.container {
+  margin-top: 20px;
+}
+
+.event-card {
+  background: #f9f9f9;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.event-title {
+  font-weight: bold;
+}
+
+.event-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.event-desc {
+  margin-top: 8px;
+  text-align: left;
+}
+
+.event-actions {
+  margin-top: 10px;
+}
+
+.event-actions button {
+  margin: 4px;
+}
+.upc {
+  background: transparent;  /* or same as panel if you want */
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.event-card {
+  background-color: rgba(46, 111, 64, 0.3); 
+padding: 16px;
+border-radius: 10px;
+margin-bottom: 15px;
+border: 1px solid rgba(97, 146, 97, 0.6);
+box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.event-title {
+  font-weight: 900;
+  font-size: 1.5rem;
+  color: #5e3b0d;
+  margin-bottom: 6px;
+}
+
+.event-meta {
+  font-size: 1.2rem;
+  color: navy;
+  margin-bottom: 8px;
+}
+
+.event-desc {
+  font-size: 0.9rem;
+  color: #c5c0a0;
+  margin-top: 10px;
+  text-align: left;
+}
+
+/* Softer light blue overlay blur */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(173, 216, 255, 0.4); /* lighter blue transparent */
+  backdrop-filter: blur(6px); /* slightly stronger blur */
+}
+
+/* Modal box with a glowing blue shadow */
+.modal-content {
+  background: rgba(146, 159, 245, 0.85); /* semi-transparent rich blue */
+  color: white;
+  padding: 25px 30px;
+  margin: 80px auto;
+  width: 420px;
+  max-width: 90%;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(122, 135, 218, 0.5); /* blue glow shadow */
+  text-align: left;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Bluish semi-transparent textarea */
+.modal textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(173, 216, 255, 0.5);
+  background: rgba(30, 60, 150, 0.6); /* blue tone */
+  color: white;
+  font-size: 1rem;
+  resize: vertical;
+  font-family: inherit;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 50, 0.4);
+}
+
+/* ===== Buttons unified style ===== */
+.modal-actions button.primary {
+  background: linear-gradient(135deg, #4facfe, #2b8cff);
+  border: none;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.modal-actions button.primary:hover {
+  background: linear-gradient(135deg, #2b8cff, #4facfe);
+}
+
+/* Close button */
+.modal-actions button:not(.primary) {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.modal-actions button:not(.primary):hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* Delete Description button */
+form[action*="delete_description"] button {
+  background: rgba(255, 77, 77, 0.5);
+  color: white;
+  border: 1px solid rgba(255, 77, 77, 0.7);
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+form[action*="delete_description"] button:hover {
+  background: rgba(255, 77, 77, 0.8);
+}
+
+.modal-actions button:hover {
+  background: #777;
+}
+
+.title-input,
+.dt-input,
+.location-input {
+  background-color: rgba(0, 128, 0, 0.2);
+  border: 1.5px solid rgba(0, 128, 0, 0.6);
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.4;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: inset 0 2px 5px rgba(0, 100, 0, 0.3);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+  text-align: center;   /* center text */
+}
+
+.title-input::placeholder,
+.dt-input::placeholder,
+.location-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;   /* center placeholder too */
+}
+
+.title-input:focus,
+.dt-input:focus,
+.location-input:focus {
+  outline: none;
+  background-color: rgba(0, 128, 0, 0.4);
+  border-color: rgba(0, 255, 0, 0.8);
+  box-shadow: 0 0 10px 3px rgba(0, 255, 0, 0.5);
+  color: white;
+}
+
+.delete-event {
+  background-color: rgba(186, 17, 17, 0.5); /* red with 50% opacity */
+  color: white;
+  width: 90px;
+  height: 30px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/* Optional: add a hover effect with a stronger red */
+.delete-event:hover {
+  background-color: rgba(186, 17, 17, 0.8);
+}
+
+.add-description {
+  background-color: rgba(237, 229, 189, 0.4); 
+  border: 1px solid rgba(249, 238, 183, 0.7); 
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+
+}
+.add-description:hover{
+  background-color: rgb(94, 59, 13);
+
+}
+
+.secondary {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.secondary:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* For subtle text lines like the “Added on:” row */
+.history-meta, .muted {
+  color: rgba(255,255,255,0.75);
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+
+
+
